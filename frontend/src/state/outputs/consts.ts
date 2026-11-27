@@ -25,6 +25,19 @@ export type QuatInput = Partial<{
   array: number[];
 }>;
 
+export type Axis = 'x' | 'y' | 'z';
+
+/**
+ * describes an incremental shear:
+ * the `row` coordinate is displaced by `value` times the `col` coordinate.
+ * e.g. { row: 'x', col: 'y', value: 0.1 } => x' = x + 0.1 * y
+ */
+export type ShearInput = {
+  row: Axis;
+  col: Axis;
+  value: number;
+};
+
 export function processVec3Input(input: Vec3Input): export_nehuba.vec3 {
   const { text, array } = input;
   const { vec3: _vec3 } = export_nehuba;
@@ -49,6 +62,24 @@ export function processQuatInput(input: QuatInput): export_nehuba.quat {
 
   if (!returnQuat) throw new Error(`one of array, text must be defined!`);
   return returnQuat;
+}
+
+const axisToIdx: Record<Axis, number> = { x: 0, y: 1, z: 2 };
+
+export function processShearInput(input: ShearInput): export_nehuba.mat4 {
+  const { mat4 } = export_nehuba;
+  const { row, col, value } = input;
+
+  const shearMat = mat4.create(); // identity
+  const r = axisToIdx[row];
+  const c = axisToIdx[col];
+  if (r === c) {
+    // shearing an axis by itself is a scale, not a shear; ignore
+    return shearMat;
+  }
+  // gl-matrix mat4 is column-major: element at (row r, col c) is at index c*4 + r
+  shearMat[c * 4 + r] = value;
+  return shearMat;
 }
 
 export function mat4toStr(mat: export_nehuba.mat4) {

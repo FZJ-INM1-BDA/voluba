@@ -129,6 +129,38 @@ export class Effects {
     })
   ))
 
+  setShearEffect = createEffect(() => this.actions$.pipe(
+    ofType(actions.shearIncBy),
+    withLatestFrom(
+      this.store.pipe(
+        selectors.getIncXform(),
+      ),
+      this.store.pipe(
+        centerVoxelPipe,
+      )
+    ),
+    map(([shearInput, cXform, centerVoxel]) => {
+
+      const { mat4, vec3 } = export_nehuba
+
+      const shearMat = consts.processShearInput(shearInput)
+
+      const xformMat = mat4.create()
+
+      const centralizeMatrix = mat4.fromTranslation(mat4.create(), vec3.scale(vec3.create(), centerVoxel!, -1) )
+      const decentralizeMatrix = mat4.fromTranslation(mat4.create(), centerVoxel!)
+      mat4.mul(xformMat, centralizeMatrix, xformMat)
+      mat4.mul(xformMat, shearMat, xformMat)
+      mat4.mul(xformMat, decentralizeMatrix, xformMat)
+
+      mat4.mul(xformMat, cXform, xformMat)
+
+      return actions.setIncMatrix({
+        text: Array.from(xformMat).join(",")
+      })
+    })
+  ))
+
   setTranslateEffect = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.setIncTranslation),

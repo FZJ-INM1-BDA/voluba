@@ -484,6 +484,16 @@ export class TuneUiComponent {
     this.undoSvc.pushUndo(`Rotate ${axis} axis via rotation widget`)
   }
 
+  shearByDelta(row: 'x' | 'y' | 'z', col: 'x' | 'y' | 'z', value: number){
+    if (!value) {
+      return
+    }
+    this.store.dispatch(
+      outputs.actions.shearIncBy({ row, col, value })
+    )
+    this.undoSvc.pushUndo(`Shear ${row} by ${col} via shear widget`)
+  }
+
   rotate90(axis: 'x' | 'y' | 'z'){
     const { quat } = export_nehuba
     

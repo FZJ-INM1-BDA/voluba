@@ -19,6 +19,11 @@ div.viewer-wrapper
     display: flex;
     flex-direction: row;
     height: 100%;
+    
+    &.leftpadded
+    {
+        margin-left:30dvw;
+    }
 
     > *
     {

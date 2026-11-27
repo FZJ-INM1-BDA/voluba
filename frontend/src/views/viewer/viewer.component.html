@@ -20,6 +20,9 @@
         (kb-shortcut-triggered)="toggleLandmarkMode()"></div>
 
     <div class="viewer-wrapper"
+        [ngClass]="{
+            'leftpadded': view.zenmode
+        }"
         voluba-history-controller
         #histroyCtl="historyController">
 
@@ -139,7 +142,9 @@
             </mat-card>
         </div>
         <div topright>
-            <mat-card *ngIf="!view.zenmode">
+            <mat-card [ngClass]="{
+                'voluba-d-none': view.zenmode
+            }">
                 <div class="inc-layer-ctl-container">
 
                     <button mat-icon-button

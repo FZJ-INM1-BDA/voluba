@@ -112,6 +112,66 @@
         </div>
     </div>
 
+    <mat-divider></mat-divider>
+
+    <div class="section shear-container">
+        <h4>
+            <span>
+                Shear
+            </span>
+
+            <mat-icon [matTooltip]="WIDGET_HELP">question_mark</mat-icon>
+        </h4>
+
+        <div class="shear-control-container">
+
+            <div class="shear-control-label">X by Y</div>
+            <div>
+                <dial-cmp
+                    (dial-cmp-onwheel)="shearByDelta('x', 'y', ($event.altKey ? 0.0002 : 0.002) * $event.deltaY)"
+                    (dial-cmp-ondial)="shearByDelta('x', 'y', $event * 0.002)"></dial-cmp>
+            </div>
+
+            <div class="shear-control-label">X by Z</div>
+            <div>
+                <dial-cmp
+                    (dial-cmp-onwheel)="shearByDelta('x', 'z', ($event.altKey ? 0.0002 : 0.002) * $event.deltaY)"
+                    (dial-cmp-ondial)="shearByDelta('x', 'z', $event * 0.002)"></dial-cmp>
+            </div>
+
+            <div class="shear-control-label">Y by X</div>
+            <div>
+                <dial-cmp
+                    (dial-cmp-onwheel)="shearByDelta('y', 'x', ($event.altKey ? 0.0002 : 0.002) * $event.deltaY)"
+                    (dial-cmp-ondial)="shearByDelta('y', 'x', $event * 0.002)"></dial-cmp>
+            </div>
+
+            <div class="shear-control-label">Y by Z</div>
+            <div>
+                <dial-cmp
+                    (dial-cmp-onwheel)="shearByDelta('y', 'z', ($event.altKey ? 0.0002 : 0.002) * $event.deltaY)"
+                    (dial-cmp-ondial)="shearByDelta('y', 'z', $event * 0.002)"></dial-cmp>
+            </div>
+
+            <div class="shear-control-label">Z by X</div>
+            <div>
+                <dial-cmp
+                    (dial-cmp-onwheel)="shearByDelta('z', 'x', ($event.altKey ? 0.0002 : 0.002) * $event.deltaY)"
+                    (dial-cmp-ondial)="shearByDelta('z', 'x', $event * 0.002)"></dial-cmp>
+            </div>
+
+            <div class="shear-control-label">Z by Y</div>
+            <div>
+                <dial-cmp
+                    (dial-cmp-onwheel)="shearByDelta('z', 'y', ($event.altKey ? 0.0002 : 0.002) * $event.deltaY)"
+                    (dial-cmp-ondial)="shearByDelta('z', 'y', $event * 0.002)"></dial-cmp>
+            </div>
+
+        </div>
+    </div>
+
+    <mat-divider></mat-divider>
+
     <div class="section">
         <button mat-button (click)="rotate90('x')">
             Rotate 90 deg X

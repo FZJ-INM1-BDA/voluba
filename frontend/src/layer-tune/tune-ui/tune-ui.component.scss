@@ -47,3 +47,24 @@ mat-divider
         }
     }
 }
+
+.shear-container
+{
+    display: flex;
+    flex-direction: column;
+
+    .shear-control-container
+    {
+        display: grid;
+        grid-template-columns: repeat(3, 5em 3em);
+        row-gap: 0.5rem;
+        align-items: center;
+
+        .shear-control-label
+        {
+            justify-self: end;
+            align-self: center;
+            margin-right: 0.5rem;
+        }
+    }
+}

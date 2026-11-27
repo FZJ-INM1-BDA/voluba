@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { nameSpace, MatrixInput, Vec3Input, QuatInput } from './consts';
+import { nameSpace, MatrixInput, Vec3Input, QuatInput, ShearInput } from './consts';
 
 export const setIncMatrix = createAction(
   `[${nameSpace}] setIncMatrix`,
@@ -49,6 +49,11 @@ export const setIncScaleZ = createAction(
 export const rotateIncBy = createAction(
   `[${nameSpace}] rotateIncBy`,
   props<QuatInput>()
+);
+
+export const shearIncBy = createAction(
+  `[${nameSpace}] shearIncBy`,
+  props<ShearInput>()
 );
 
 export const dry = createAction(`[${nameSpace}] dry`);
